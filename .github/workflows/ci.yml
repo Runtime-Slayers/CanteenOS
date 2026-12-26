@@ -1,0 +1,74 @@
+name: CanteenOS CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  kernel-and-atelier-tests:
+    name: Kernel & Atelier Test Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run Syntax Checks
+        run: |
+          for f in src/core/*.js src/core/*.mjs src/ui/*.js scripts/*.mjs tests/*.mjs server.mjs; do
+            node --check "$f"
+          done
+      - name: Run All Unit & Integration Tests
+        run: node --test tests/*.test.mjs
+
+  api-smoke-verification:
+    name: API Smoke Verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Boot Server and Verify Health & Ledger Endpoints
+        run: |
+          node server.mjs &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID || true" EXIT
+          for i in $(seq 1 20); do
+            if curl -sf http://localhost:8080/api/v1/health > /tmp/health.json; then
+              break
+            fi
+            sleep 0.5
+          done
+          node -e "
+            import { readFileSync } from 'node:fs';
+            const h = JSON.parse(readFileSync('/tmp/health.json','utf8'));
+            if (h.version !== '5.0.0') throw new Error('Expected version 5.0.0, got ' + h.version);
+            if (!Array.isArray(h.algorithms) || h.algorithms.length !== 9) throw new Error('Expected 9 algorithms');
+            console.log('Health check OK:', h.version, h.algorithms.length, 'algorithms');
+          "
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/api/v1/greenstar/ledger)
+          echo "Ledger HTTP status: $STATUS"
+          test "$STATUS" -eq 200
+
+  benchmark-integrity:
+    name: Deterministic Benchmark Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate experimental_results.json
+        run: |
+          node -e "
+            import { readFileSync } from 'node:fs';
+            const data = JSON.parse(readFileSync('docs/experimental_results.json','utf8'));
+            const ht = data.profiles?.heavy_tail || [];
+            if (ht.length !== 9) throw new Error('Expected 9 algorithms in heavy_tail, got ' + ht.length);
+            const names = ht.map(x => x.name);
+            if (!names.includes('FCFS') || !names.includes('ChronoPass v5')) throw new Error('Missing expected algorithms');
+            console.log('Benchmark integrity OK:', names.join(', '));
+          "

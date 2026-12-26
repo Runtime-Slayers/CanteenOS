@@ -1,0 +1,28 @@
+{
+  "name": "canteen-os-atelier",
+  "version": "5.0.0",
+  "description": "CanteenOS v5.0 (Atelier Edition) — Cyber-Physical Multi-Core Gastronomy OS for Michelin-Star & 5-Star Hospitality",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Runtime-Slayers/CanteenOS.git"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "benchmark": "node scripts/run_benchmarks.mjs"
+  },
+  "keywords": [
+    "operating-systems",
+    "cpu-scheduling",
+    "cyber-physical-systems",
+    "gastronomy",
+    "iso-ts-15066",
+    "sqlite",
+    "wcag-aaa"
+  ]
+}

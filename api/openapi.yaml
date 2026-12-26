@@ -1,0 +1,180 @@
+openapi: 3.1.0
+info:
+  title: CanteenOS Kernel Simulation & Benchmark API
+  version: 4.0.0
+  description: |
+    REST API contract for headless multi-core CPU scheduling simulation (FCFS, SJF, SRTF, RR, MLFQ, EDF, CA-A-SRTF+),
+    reproducible Monte Carlo benchmarking, Banker's Algorithm deadlock avoidance, and prep-cache page replacement.
+  license:
+    name: Apache-2.0
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local CanteenOS testbed server
+paths:
+  /simulate:
+    post:
+      summary: Run a discrete-event multi-core scheduling simulation
+      operationId: simulateSchedule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [algorithm, jobs]
+              properties:
+                algorithm:
+                  type: string
+                  enum: [fcfs, sjf, srtf, rr, mlfq, edf, ca_asrtf]
+                cores:
+                  type: integer
+                  minimum: 1
+                  maximum: 4
+                  default: 2
+                contextSwitchCost:
+                  type: number
+                  minimum: 0
+                  default: 2
+                rrQuantum:
+                  type: integer
+                  minimum: 1
+                  default: 10
+                jobs:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Job'
+      responses:
+        '200':
+          description: Completed simulation timeline, PCB snapshots, and metrics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimulationResult'
+  /benchmark:
+    post:
+      summary: Execute seeded multi-trial Monte Carlo benchmark
+      operationId: runBenchmark
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                profile:
+                  type: string
+                  enum: [uniform, rush_hour, heavy_tail, adversarial]
+                  default: heavy_tail
+                trials:
+                  type: integer
+                  minimum: 1
+                  maximum: 200
+                  default: 30
+                numJobs:
+                  type: integer
+                  minimum: 4
+                  maximum: 200
+                  default: 26
+                baseSeed:
+                  type: integer
+                  default: 2026
+                cores:
+                  type: integer
+                  default: 2
+                contextSwitchCost:
+                  type: number
+                  default: 2
+      responses:
+        '200':
+          description: Summary metrics with 95% confidence intervals and paired Cohen's d
+  /bankers/check:
+    post:
+      summary: Evaluate Banker's Algorithm safety state and dynamic resource request
+      operationId: checkBankersSafety
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [resources, processes]
+              properties:
+                resources:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id: { type: string }
+                      name: { type: string }
+                      total: { type: integer }
+                processes:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      pid: { type: string }
+                      allocation: { type: array, items: { type: integer } }
+                      max: { type: array, items: { type: integer } }
+                request:
+                  type: object
+                  properties:
+                    pid: { type: string }
+                    vector: { type: array, items: { type: integer } }
+      responses:
+        '200':
+          description: Safety decision, safe sequence, and step-by-step Work vector trace
+  /memory/replace:
+    post:
+      summary: Simulate prep-cache page replacement across FIFO, LRU, LFU, Clock, and Optimal
+      operationId: simulatePageReplacement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [references, frameCount]
+              properties:
+                references:
+                  type: array
+                  items: { type: string }
+                frameCount:
+                  type: integer
+                  minimum: 1
+                  maximum: 10
+                algorithm:
+                  type: string
+                  enum: [fifo, lru, lfu, clock, optimal]
+                  default: lru
+      responses:
+        '200':
+          description: Cache hits, page faults, hit rate, and frame trace
+components:
+  schemas:
+    Job:
+      type: object
+      required: [jobId, pid, itemName, burst, arrival]
+      properties:
+        jobId: { type: string }
+        pid: { type: string }
+        itemName: { type: string }
+        stageIdx: { type: integer, minimum: 0, maximum: 2 }
+        station: { type: integer, minimum: 0, maximum: 3 }
+        burst: { type: number, minimum: 1 }
+        arrival: { type: number, minimum: 0 }
+        vip: { type: boolean, default: false }
+    SimulationResult:
+      type: object
+      properties:
+        algoId: { type: string }
+        metrics:
+          type: object
+          properties:
+            avgWait: { type: number }
+            p95Wait: { type: number }
+            jainsIndex: { type: number }
+            slaMissRate: { type: number }
+            starvationRatio: { type: number }
+            contextSwitches: { type: integer }
+            utilizationPct: { type: number }
+            throughput: { type: number }

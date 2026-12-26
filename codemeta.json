@@ -1,0 +1,28 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "CanteenOS v5.0 (Atelier Edition)",
+  "version": "5.0.0",
+  "description": "Cyber-physical multi-core gastronomy OS unifying ChronoPass v5 scheduling, Banker's deadlock avoidance, EU-14 Ring-0 Bio-Safety, HACCP watchdog, prep-cache page replacement, ISO/TS 15066 robotics, and dual-mode Agensi culinosavour recipe synthesis.",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "codeRepository": "https://github.com/Runtime-Slayers/CanteenOS",
+  "programmingLanguage": ["JavaScript", "HTML", "CSS"],
+  "runtimePlatform": "Node.js >= 22.0.0",
+  "datePublished": "2026-12-26",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Saran Boddu",
+      "affiliation": { "@type": "Organization", "name": "Runtime Slayers" }
+    }
+  ],
+  "keywords": [
+    "operating-systems",
+    "cpu-scheduling",
+    "cyber-physical-systems",
+    "gastronomy",
+    "michelin",
+    "iso-ts-15066",
+    "haccp"
+  ]
+}

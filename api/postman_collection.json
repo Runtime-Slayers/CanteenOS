@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "CanteenOS Kernel API v4.0",
+    "description": "Postman collection for simulating CA-A-SRTF+, running Monte Carlo OS scheduling benchmarks, Banker's Algorithm safety checks, and page replacement.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" }
+  ],
+  "item": [
+    {
+      "name": "Simulate CA-A-SRTF+",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/simulate",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"algorithm\": \"ca_asrtf\",\n  \"cores\": 2,\n  \"contextSwitchCost\": 2,\n  \"jobs\": [\n    { \"jobId\": \"J1\", \"pid\": \"P1\", \"itemName\": \"Soup\", \"stageIdx\": 0, \"station\": 0, \"burst\": 20, \"arrival\": 0, \"vip\": true },\n    { \"jobId\": \"J2\", \"pid\": \"P1\", \"itemName\": \"Biryani\", \"stageIdx\": 1, \"station\": 1, \"burst\": 60, \"arrival\": 0, \"vip\": true },\n    { \"jobId\": \"J3\", \"pid\": \"P2\", \"itemName\": \"Ice Cream\", \"stageIdx\": 2, \"station\": 2, \"burst\": 10, \"arrival\": 5, \"vip\": false }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Run Q1 Benchmark (Heavy-Tail)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/benchmark",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"profile\": \"heavy_tail\",\n  \"trials\": 30,\n  \"numJobs\": 26,\n  \"baseSeed\": 2026,\n  \"cores\": 2,\n  \"contextSwitchCost\": 2\n}"
+        }
+      }
+    },
+    {
+      "name": "Check Banker's Safety State",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/bankers/check",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resources\": [\n    { \"id\": \"R0\", \"name\": \"Convection Oven\", \"total\": 4 },\n    { \"id\": \"R1\", \"name\": \"Induction Burner\", \"total\": 6 },\n    { \"id\": \"R2\", \"name\": \"Prep Station\", \"total\": 4 },\n    { \"id\": \"R3\", \"name\": \"Plating Pass\", \"total\": 2 }\n  ],\n  \"processes\": [\n    { \"pid\": \"P1\", \"allocation\": [1,2,1,0], \"max\": [2,3,1,1] },\n    { \"pid\": \"P2\", \"allocation\": [1,0,1,1], \"max\": [3,1,1,1] },\n    { \"pid\": \"P3\", \"allocation\": [0,2,0,0], \"max\": [1,3,1,1] }\n  ],\n  \"request\": { \"pid\": \"P3\", \"vector\": [0,1,0,0] }\n}"
+        }
+      }
+    },
+    {
+      "name": "Simulate LRU Prep-Cache",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/memory/replace",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"references\": [\"BROTH\",\"RICE\",\"SAFFRON\",\"BROTH\",\"SPICE\",\"RICE\",\"CREAM\",\"BROTH\"],\n  \"frameCount\": 4,\n  \"algorithm\": \"lru\"\n}"
+        }
+      }
+    }
+  ]
+}

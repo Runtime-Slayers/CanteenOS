@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CanteenOS v5.0 Atelier Edition — Cyber-Physical Gastronomy OS</title>
+  <meta name="description" content="Flagship cyber-physical Operating Systems testbed featuring CA-A-SRTF+ Auto, multi-core scheduling, Banker's deadlock avoidance, prep-cache page replacement, A* robotics HRI, security scanning, KernelBot guide, and Clerk-ready auth." />
+  <link rel="stylesheet" href="styles/palette-tokens.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">OS</div>
+        <div>
+          <span class="brand-title">CanteenOS</span>
+          <span class="brand-sub">v5.0 Atelier · Gastronomy OS</span>
+        </div>
+      </div>
+      <nav class="nav-tabs" role="tablist" aria-label="CanteenOS Modules">
+        <button class="nav-tab active" data-tab="home" role="tab" aria-selected="true">Home</button>
+        <button class="nav-tab" data-tab="atelier" role="tab" aria-selected="false">Atelier</button>
+        <button class="nav-tab" data-tab="sim" role="tab" aria-selected="false">ChronoPass</button>
+        <button class="nav-tab" data-tab="bench" role="tab" aria-selected="false">Benchmarks</button>
+        <button class="nav-tab" data-tab="sync" role="tab" aria-selected="false">Bio-Safety</button>
+        <button class="nav-tab" data-tab="mem" role="tab" aria-selected="false">Memory</button>
+        <button class="nav-tab" data-tab="robot" role="tab" aria-selected="false">Robotics</button>
+        <button class="nav-tab" data-tab="green" role="tab" aria-selected="false">Green Star</button>
+        <button class="nav-tab" data-tab="theory" role="tab" aria-selected="false">Paper</button>
+      </nav>
+      <button class="btn btn-secondary" id="nav-auth-btn" style="padding:7px 12px;font-size:0.78rem;">Sign In</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-home" class="tab-panel active" role="tabpanel"></section>
+    <section id="tab-atelier" class="tab-panel" role="tabpanel"></section>
+    <section id="tab-sim" class="tab-panel" role="tabpanel"></section>
+    <section id="tab-bench" class="tab-panel" role="tabpanel"></section>
+    <section id="tab-sync" class="tab-panel" role="tabpanel"></section>
+    <section id="tab-mem" class="tab-panel" role="tabpanel"></section>
+    <section id="tab-robot" class="tab-panel" role="tabpanel"></section>
+    <section id="tab-green" class="tab-panel" role="tabpanel"></section>
+    <section id="tab-theory" class="tab-panel" role="tabpanel"></section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="src/ui/app.js"></script>
+</body>
+</html>
