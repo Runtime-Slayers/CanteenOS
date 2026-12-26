@@ -683,12 +683,161 @@ pre.export-pre {
   animation: creatureFloat 1.5s ease-in-out infinite;
 }
 .bot-mini-avatar {
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 1px solid var(--border-hi);
-  padding: 2px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--border-hi); padding: 2px;
+  width: 40px; height: 40px; overflow: hidden;
+}
+
+/* ═══════════════ KERNELPUFF v5.1 BOTANICAL RIG & DISNEY ANIMATION ═══════════════ */
+.kp-svg { display: block; overflow: visible; }
+.kp-rig { transform-origin: 78px 180px; animation: kpFloat 3.1s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.kp-shadow { transform-origin: 78px 190px; animation: kpShadow 3.1s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.kp-torso { transform-origin: 78px 168px; animation: kpBreathe 3.1s ease-in-out infinite; }
+.kp-head { transform-origin: 78px 110px; transition: transform 0.14s ease-out; }
+.kp-hat { transform-origin: 78px 44px; animation: kpHatLag 3.1s ease-in-out infinite 0.16s; }
+.kp-scarf-tail { transform-origin: 78px 118px; animation: kpScarfLag 3.4s ease-in-out infinite 0.2s; }
+.kp-arm-l { transform-origin: 33px 136px; animation: kpWhisk 2.8s ease-in-out infinite; }
+.kp-arm-r { transform-origin: 122px 128px; transition: transform 0.2s ease; }
+.kp-orb { animation: kpOrbPulse 1.8s ease-in-out infinite alternate; }
+.kp-eyes-open { transform-origin: 78px 86px; animation: kpBlink 4.3s infinite; }
+.kp-eyes-happy, .kp-eyes-sleep, .kp-sparkles, .kp-zzz { display: none; }
+
+@keyframes kpFloat {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-9px) scale(0.985, 1.015); }
+}
+@keyframes kpShadow {
+  0%, 100% { transform: scale(1); opacity: 0.48; }
+  50% { transform: scale(0.82); opacity: 0.26; }
+}
+@keyframes kpBreathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.025, 0.98); }
+}
+@keyframes kpHatLag {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(2deg) translateY(-1px); }
+}
+@keyframes kpScarfLag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-10deg); }
+}
+@keyframes kpWhisk {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(6deg); }
+}
+@keyframes kpOrbPulse {
+  from { fill: #7ce4c4; }
+  to { fill: #efcf8b; }
+}
+@keyframes kpBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes kpWave {
+  from { transform: rotate(-22deg); }
+  to { transform: rotate(18deg); }
+}
+@keyframes kpJump {
+  0% { transform: translateY(0) scale(1.06, 0.9); }
+  25% { transform: translateY(-20px) scale(0.95, 1.08); }
+  55% { transform: translateY(-6px) scale(1.04, 0.96); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes kpTalk {
+  from { transform: scaleY(0.55); }
+  to { transform: scaleY(1.65); }
+}
+@keyframes kpSparkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes kpZzz {
+  0% { opacity: 0; transform: translate(0, 4px); }
+  50% { opacity: 1; transform: translate(4px, -4px); }
+  100% { opacity: 0; transform: translate(8px, -12px); }
+}
+
+/* FSM States */
+.creature-btn.kp-state-curious .kp-arm-r { animation: kpWave 0.38s ease-in-out infinite alternate; }
+.creature-btn.kp-state-curious .kp-eyes-open { display: none; }
+.creature-btn.kp-state-curious .kp-eyes-happy { display: block; }
+
+.creature-btn.kp-state-thinking .kp-orb { animation-duration: 0.45s; }
+.creature-btn.kp-state-thinking .kp-arm-r { transform: rotate(-35deg); }
+
+.creature-btn.kp-state-talk .kp-mouth {
+  transform-origin: 78px 99px;
+  animation: kpTalk 0.2s ease-in-out infinite alternate;
+}
+
+.creature-btn.kp-state-celebrate .kp-rig { animation: kpJump 0.72s cubic-bezier(0.22, 1, 0.36, 1) 2; }
+.creature-btn.kp-state-celebrate .kp-eyes-open { display: none; }
+.creature-btn.kp-state-celebrate .kp-eyes-happy { display: block; }
+.creature-btn.kp-state-celebrate .kp-arm-r { animation: kpWave 0.28s ease-in-out infinite alternate; }
+.creature-btn.kp-state-celebrate .kp-sparkles { display: block; animation: kpSparkle 0.7s ease-in-out infinite; }
+
+.creature-btn.kp-state-sleep .kp-rig { animation: kpFloat 5.2s ease-in-out infinite; }
+.creature-btn.kp-state-sleep .kp-eyes-open { display: none; }
+.creature-btn.kp-state-sleep .kp-eyes-sleep { display: block; }
+.creature-btn.kp-state-sleep .kp-zzz { display: block; animation: kpZzz 2.6s ease-in-out infinite; }
+
+.kp-icon-btn {
+  background: var(--card); border: 1px solid var(--border); color: var(--sub);
+  border-radius: 7px; padding: 3px 7px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+}
+.kp-icon-btn:hover { color: var(--accent); border-color: var(--accent); }
+.kp-restore-fab {
+  background: var(--card); color: var(--accent); border: 1px solid var(--border-hi);
+  border-radius: 999px; padding: 8px 14px; font-weight: 800; font-size: 0.78rem; cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+.kp-restore-fab[hidden] { display: none; }
+
+/* Spotlight Guided Tour Overlay */
+.kp-spotlight { position: fixed; inset: 0; z-index: 1200; pointer-events: auto; }
+.kp-spotlight[hidden] { display: none; }
+.kp-spot-ring {
+  position: fixed; border-radius: 12px;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 9999px rgba(9, 9, 11, 0.76), 0 0 28px rgba(229, 193, 122, 0.55);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.kp-spot-card {
+  position: fixed; width: 324px; max-width: calc(100vw - 32px);
+  background: var(--card); border: 1px solid var(--border-hi); border-radius: 14px;
+  padding: 14px 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Command Palette Modal */
+.kp-palette-box {
+  width: 100%; max-width: 520px; background: var(--card);
+  border: 1px solid var(--border-hi); border-radius: 16px; overflow: hidden;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.7);
+}
+#kp-palette-input {
+  width: 100%; border: none; border-bottom: 1px solid var(--border);
+  border-radius: 0; background: var(--card-2); padding: 14px 16px; font-size: 0.92rem;
+}
+.kp-palette-list { max-height: 320px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
+.kp-pal-item {
+  width: 100%; text-align: left; background: transparent; border: none; color: var(--text);
+  padding: 9px 12px; border-radius: 9px; cursor: pointer; display: flex; justify-content: space-between;
+  align-items: center; gap: 12px; font-size: 0.8rem;
+}
+.kp-pal-item:hover { background: var(--card-2); }
+.kp-pal-item code { color: var(--accent); font-weight: 800; }
+.kp-pal-item span { color: var(--sub); text-align: right; font-size: 0.74rem; }
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .kp-rig, .kp-shadow, .kp-torso, .kp-hat, .kp-scarf-tail, .kp-arm-l, .kp-arm-r,
+  .kp-orb, .kp-eyes-open, .creature-bubble, .creature-btn {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* ═══════════════ AUTH MODAL ═══════════════ */
